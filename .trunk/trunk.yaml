@@ -3,6 +3,8 @@
 # Trunk configuration. Only the linters relevant to this repo (Markdown, JSON, GitHub Actions,
 # CI scripts) are enabled.
 version: 0.1
+# Off: every trunk command waits for its usage upload to api.segment.io, so a stalled one hangs the git hooks.
+telemetry: "off"
 cli:
   version: 1.25.0
   # The launcher checks the CLI it downloads against these.
@@ -50,9 +52,10 @@ actions:
       triggers:
         - git_hooks: [pre-push]
   disabled:
+    # Its unauthenticated GitHub release lookups burn the shared 60/h API limit; a person runs `trunk upgrade`.
+    - trunk-upgrade-available
     - trunk-announce
   enabled:
     - jactionlint-pre-push
-    - trunk-upgrade-available
     - trunk-fmt-pre-commit
     - trunk-check-pre-push
