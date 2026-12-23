@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     env:
       # Bump deliberately: newer releases can add validation rules.
-      CLAUDE_CODE_VERSION: 2.1.287
+      CLAUDE_CODE_VERSION: 2.1.352
       DISABLE_TELEMETRY: "1"
       CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
     steps:
